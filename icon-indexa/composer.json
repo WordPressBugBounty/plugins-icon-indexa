@@ -1,0 +1,64 @@
+{
+  "name": "arif-un/icon-indexa",
+  "description": "Add 4,500+ self-hosted SVG icons to WordPress with instant full-text search and a Gutenberg icon block.",
+  "type": "wordpress-plugin",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": ">=8.0",
+    "bitapps/wp-validator": "^1",
+    "bitapps/wp-kit": "^2.0",
+    "typisttech/imposter-plugin": "^0.6.2"
+  },
+  "require-dev": {
+    "friendsofphp/php-cs-fixer": "^3.95.24",
+    "symfony/console": "^5.4 || ^6.0 || ^7.0 || ^8.0",
+    "squizlabs/php_codesniffer": "^3.13",
+    "phpcompatibility/phpcompatibility-wp": "^2.1",
+    "wp-coding-standards/wpcs": "^3.3",
+    "sirbrillig/phpcs-variable-analysis": "^3.0",
+    "slevomat/coding-standard": "^8.22",
+    "pestphp/pest": "^5.0",
+    "brain/monkey": "^2.7",
+    "pestphp/pest-plugin-browser": "^5.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "IconIndexa\\": "./backend/app",
+      "IconIndexa\\DB\\": "./backend/db"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "IconIndexa\\CLI\\": "./cli",
+      "Tests\\": "./tests"
+    }
+  },
+  "scripts": {
+    "clean": "rm -rf ./vendor && rm composer.lock && rm -rf ./dependencies",
+    "reset": "composer clean && composer install",
+    "phpcs": "phpcs -s",
+    "lint": "./vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.php && composer phpcs",
+    "phpcs:fix": "phpcbf",
+    "phpcs:report": "phpcs --report=summary --runtime-set ignore_errors_on_exit 1 --runtime-set ignore_warnings_on_exit 1",
+    "test": "./vendor/bin/pest --testsuite=Unit,Integration",
+    "test:unit": "./vendor/bin/pest --testsuite=Unit",
+    "test:integration": "./vendor/bin/pest --testsuite=Integration",
+    "test:browser": "./vendor/bin/pest --testsuite=Browser",
+    "test:coverage": "node scripts/test-php-coverage.mjs --min=95",
+    "test:tia": "node scripts/test-php-coverage.mjs --tia",
+    "test:mutation": "node scripts/test-php-coverage.mjs --mutate --path=backend/app/Services --path=backend/app/Models"
+  },
+  "config": {
+    "process-timeout": 0,
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true,
+      "typisttech/imposter-plugin": true,
+      "pestphp/pest-plugin": true
+    }
+  },
+  "extra": {
+    "imposter": {
+      "namespace": "IconIndexa\\Deps\\"
+    }
+  }
+}

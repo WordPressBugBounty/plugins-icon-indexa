@@ -1,0 +1,1 @@
+<?php return array('dependencies' => array('react', 'react-jsx-runtime', 'wp-blocks', 'wp-block-editor', 'wp-element', 'wp-components', 'wp-keycodes'), 'version' => '1790525792048');
